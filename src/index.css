@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* ================= PRINT STYLES ================= */
+@media print {
+
+    /* Hide everything by default */
+    body * {
+        visibility: hidden;
+    }
+
+    /* Show only the printable area */
+    .print-area,
+    .print-area * {
+        visibility: visible;
+    }
+
+    /* Position printable area at top-left */
+    .print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+
+    /* Remove background colors */
+    body {
+        background: white !important;
+    }
+
+    /* Hide buttons, header, footer */
+    .no-print {
+        display: none !important;
+    }
+
+    /* Page setup */
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    @media print {
+        .min-h-screen {
+            min-height: auto !important;
+        }
+    }
+
+}
